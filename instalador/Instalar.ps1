@@ -122,7 +122,7 @@ function Proteger-Carpeta {
 
 # ---------------------------------------------------------------- estado
 function Leer-Estado {
-    $e = [ordered]@{ Reinicio = ''; Suspension = $null; Contenedores = @(); Vigilantes = @() }
+    $e = [ordered]@{ Reinicio = ''; Suspension = $null; Contenedores = @(); Vigilantes = @(); Panel = $false }
     if (Test-Path -LiteralPath $EstadoRuta) {
         $j = Get-Content -LiteralPath $EstadoRuta -Raw | ConvertFrom-Json
         foreach ($k in @($e.Keys)) { if ($null -ne $j.$k) { $e[$k] = $j.$k } }
@@ -133,7 +133,7 @@ function Guardar-Estado($e) { if (-not $Simular) { $e | ConvertTo-Json | Set-Con
 
 # ---------------------------------------------------------------- pasos
 function Paso-Revisar($eq) {
-    Paso '1/8 Revisando la computadora'
+    Paso '1/9 Revisando la computadora'
     if ($eq.Arq -ne 'AMD64') { throw [Detener]::new("Este instalador es para equipos de 64 bits Intel o AMD. El suyo es $($eq.Arq).") }
     if ($eq.Build -lt 19045 -or ($eq.Build -ge 22000 -and $eq.Build -lt 22631)) { throw [Detener]::new('Su versión de Windows es muy vieja para Docker. Instale todo en Configuración > Windows Update y vuelva a intentar.') }
     if ($eq.Edicion -match 'Server') { throw [Detener]::new('Docker Desktop no funciona en Windows Server.') }
@@ -156,7 +156,7 @@ function Paso-Copiar {
 
 # Devuelve $true si hay que reiniciar antes de seguir.
 function Paso-Wsl($eq, $estado) {
-    Paso '2/8 WSL 2 (lo que Docker necesita de Windows)'
+    Paso '2/9 WSL 2 (lo que Docker necesita de Windows)'
     if (Hay-Wsl) {
         if (-not $Simular) { $null = Leer-Salida 'wsl.exe' @('--update') }     # Docker pide una versión reciente
         Ok 'Ya está instalado.'; return $false
@@ -178,7 +178,7 @@ function Paso-Wsl($eq, $estado) {
 }
 
 function Paso-Memoria($eq) {
-    Paso '3/8 Memoria y energía'
+    Paso '3/9 Memoria y energía'
     $ruta = Join-Path $env:USERPROFILE '.wslconfig'
     $gb = [int][math]::Max(3, [math]::Min(16, [math]::Floor($eq.RamGB * 0.35)))
     if (Test-Path -LiteralPath $ruta) { Ok 'Ya tiene un límite de memoria propio; no se cambia.' }
@@ -209,7 +209,7 @@ function Instalar-Programa([string]$Nombre, [string]$Id, [scriptblock]$Ruta) {
 function Docker([string[]]$Argumentos) { return Leer-Salida (Join-Path $script:DockerBin 'docker.exe') $Argumentos }
 
 function Paso-Docker {
-    Paso '4/8 Docker Desktop'
+    Paso '4/9 Docker Desktop'
     Instalar-Programa 'Docker Desktop' 'Docker.DockerDesktop' { Ruta-Docker }
     if ($Simular) { return }
     $exe = Ruta-Docker
@@ -224,7 +224,7 @@ function Paso-Docker {
 }
 
 function Paso-Plex {
-    Paso '5/8 Plex'
+    Paso '5/9 Plex'
     Instalar-Programa 'Plex Media Server' 'Plex.PlexMediaServer' { Ruta-Plex }
     $base = Join-Path $Opciones.Carpeta 'Multimedia'
     if ($Simular) { Haria "Crearía las carpetas de $base"; return }
@@ -264,7 +264,7 @@ function Subir-Servicio([string]$Nombre, $estado) {
 }
 
 function Paso-Servicios($estado) {
-    Paso '6/8 Panel y actualizaciones de Docker'
+    Paso '6/9 Panel y actualizaciones de Docker'
     if ($Simular) { Haria 'Iniciaría Portainer (panel) y Watchtower (actualizaciones)'; return }
     $r = Docker @('ps', '-a', '--format', '{{.Names}}')
     if ($r.Codigo -ne 0) { Aviso 'No se pudo leer la lista de contenedores.'; return }
@@ -282,7 +282,7 @@ function Paso-Servicios($estado) {
 }
 
 function Paso-Vigilantes($estado) {
-    Paso '7/8 Vigilantes'
+    Paso '7/9 Vigilantes'
     if (-not $Opciones.Vigilantes) { Escribir '  Desactivados en opciones.psd1.'; return }
     if ($Simular) { Haria 'Instalaría los vigilantes de Plex y de Docker, sin permiso para reiniciar Windows'; return }
     $ps = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
@@ -312,21 +312,33 @@ function Paso-Vigilantes($estado) {
 function Existe-Tarea([string]$n) { return [bool](Get-ScheduledTask -TaskName $n -ErrorAction SilentlyContinue) }
 function Iniciar-Tarea([string]$n) { Start-ScheduledTask -TaskName $n }
 
-function Paso-Final {
-    Paso '8/8 Últimos pasos'
+function Paso-Panel($estado) {
+    Paso '8/9 Panel del equipo'
+    if (-not $Opciones.Panel) { Escribir '  Desactivado en opciones.psd1.'; return }
+    if ($Simular) { Haria 'Instalaría el panel que muestra cómo está el equipo, y Python si falta'; return }
+    $ps = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\powershell.exe'
+    $c = Ejecutar $ps @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $Copia 'herramientas\panel\Instalar-Panel.ps1'), '-NoAbrir')
+    if ($c -eq 0) { $estado.Panel = $true; Guardar-Estado $estado; Ok 'Panel activo en http://localhost:8790' }
+    else { Aviso 'No se pudo instalar el panel. El servidor funciona sin él.' }
+}
+
+function Paso-Final($estado) {
+    Paso '9/9 Últimos pasos'
     $base = Join-Path $Opciones.Carpeta 'Multimedia'
     $texto = @(
         'SU SERVIDOR EN CASA', '',
         '1. Plex: http://localhost:32400/web', '   Inicie sesión o cree una cuenta. Deje apagado el acceso desde fuera de su casa.',
         "   Agregue como bibliotecas las carpetas de $base", '',
         '2. Portainer (panel de Docker): https://localhost:9443', '   El navegador avisa que el certificado no es conocido. Es normal: lo creó esta PC.', '',
-        '3. Docker y Plex vuelven solos cuando usted inicia sesión en Windows.', '',
-        '4. Falta lo que ningún instalador puede hacer por usted:', '   - Respaldar lo que no puede perder (guía, paso 7).', '   - Revisar la lista de seguridad (guía, paso 8).', '',
+        '3. Panel del equipo: http://localhost:8790', '   Muestra memoria, discos, temperaturas y quién está viendo Plex.', '',
+        '4. Docker, Plex y el panel vuelven solos cuando usted inicia sesión en Windows.', '',
+        '5. Falta lo que ningún instalador puede hacer por usted:', '   - Respaldar lo que no puede perder (guía, paso 7).', '   - Revisar la lista de seguridad (guía, paso 8).', '',
         'Para quitarlo: DESINSTALAR.bat, en la carpeta que descargó.', "Registro: $LogRuta"
     )
     if ($Simular) { Haria 'Abriría Plex y Portainer, y dejaría instrucciones en el Escritorio'; return }
     Set-Content -LiteralPath (Join-Path (Ruta-Escritorio) 'Mi servidor en casa.txt') -Value $texto -Encoding UTF8
     Abrir 'http://localhost:32400/web'
+    if ($estado.Panel) { Abrir 'http://localhost:8790' }
     if ($script:PortainerNuevo) {
         # Portainer da 5 minutos para crear el usuario. Reiniciarlo aquí vuelve a contar desde cero.
         $null = Docker @('restart', 'portainer')
@@ -356,6 +368,7 @@ function Instalar-Todo {
     - Instalar Portainer (panel) y Watchtower (actualiza los contenedores solo).
     - Evitar que la PC se suspenda mientras está conectada.
     - Dejar dos vigilantes que reinician Plex y Docker si se cuelgan.
+    - Instalar un panel que muestra cómo está el equipo (usa Python).
 
   Puede tardar de 20 a 60 minutos y es probable que haya que reiniciar una vez.
   Guarde su trabajo antes de empezar.
@@ -387,7 +400,8 @@ function Instalar-Todo {
         Paso-Plex
         Paso-Servicios $estado
         Paso-Vigilantes $estado
-        Paso-Final
+        Paso-Panel $estado
+        Paso-Final $estado
         if ($Simular) { Escribir "`n  Fin de la simulación. No se cambió nada." 'Magenta' }
         else { Escribir "`n  LISTO. Su servidor está funcionando." 'Green' }
         if ($Avisos.Count) { Escribir "  Para revisar:" 'Yellow'; foreach ($a in $Avisos) { Escribir "   - $a" 'Yellow' } }

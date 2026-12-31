@@ -10,6 +10,7 @@ Está hecha para aprender. Explica qué se hace, por qué y cómo comprobar que 
 - **Docker** para instalar programas sin ensuciar Windows.
 - **Acceso desde afuera** sin abrir puertos en el router.
 - **Vigilantes** que recuperan Plex y Docker si se cuelgan.
+- **[Panel](herramientas/panel/README.md)** que muestra en vivo cómo está el equipo y quién está viendo Plex.
 - **Respaldos** probados.
 
 ## Elija cómo empezar
@@ -44,7 +45,7 @@ Siga el orden. Cada paso termina con una comprobación; no avance si falla.
 ## Qué incluye el repositorio
 
 - `docker/`: archivos listos para usar, uno por servicio.
-- `herramientas/`: vigilantes de [Plex](herramientas/plex-watchdog/README.md) y [Docker](herramientas/docker-watchdog/README.md), y [revisión de discos](herramientas/revisar-discos/README.md).
+- `herramientas/`: vigilantes de [Plex](herramientas/plex-watchdog/README.md) y [Docker](herramientas/docker-watchdog/README.md), [revisión de discos](herramientas/revisar-discos/README.md) y [panel del equipo](herramientas/panel/README.md).
 - `instalador/`: lo que usa **INSTALAR.bat**.
 - `pruebas/`: revisan el instalador sin instalar nada.
 

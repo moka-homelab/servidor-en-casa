@@ -16,6 +16,7 @@ Reiniciar a ciegas esconde el problema y puede crear un ciclo sin fin. Por eso e
 1. **Plex:** [plex-watchdog](../herramientas/plex-watchdog/README.md).
 2. **Docker:** [docker-watchdog](https://github.com/ricardovargasa2788/docker-watchdog).
 3. **Discos:** [revisar-discos](../herramientas/revisar-discos/README.md).
+4. **Panel para verlo todo:** [panel](../herramientas/panel/README.md). Muestra el estado, pero no repara nada.
 
 Instale uno, déjelo una semana y luego siga con el otro.
 

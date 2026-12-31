@@ -25,6 +25,7 @@ Tarda de 20 a 60 minutos, según su internet.
 | Portainer | Panel para ver los contenedores |
 | Watchtower | Actualizar los contenedores cada madrugada |
 | Vigilantes | Reiniciar Plex o Docker si se cuelgan. Nunca reinician Windows |
+| [Panel](../herramientas/panel/README.md) | Ver el estado del equipo en http://localhost:8790. Instala Python si falta |
 | Energía y memoria | Evitar la suspensión y limitar lo que usa Docker |
 
 Docker y Plex se descargan con winget, el instalador de programas de Windows. **Si ya tiene algo instalado, no lo cambia.** Si ya tenía contenedores, no instala Watchtower, porque también los actualizaría.
@@ -55,7 +56,7 @@ El registro está en `C:\ProgramData\ServidorEnCasa\instalacion.log`.
 
 ## Quitar
 
-Doble clic en **DESINSTALAR.bat**. Quita los vigilantes, Portainer y Watchtower, y restaura la suspensión. **No borra sus videos** ni desinstala Docker, WSL o Plex; eso se hace en **Configuración** → **Aplicaciones**.
+Doble clic en **DESINSTALAR.bat**. Quita los vigilantes, el panel, Portainer y Watchtower, y restaura la suspensión. **No borra sus videos** ni desinstala Docker, WSL, Plex o Python; eso se hace en **Configuración** → **Aplicaciones**.
 
 ## Estado
 

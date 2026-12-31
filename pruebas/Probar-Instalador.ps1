@@ -13,7 +13,7 @@ $fallas = 0
 function Comprobar([string]$Que, [bool]$Bien) { if ($Bien) { Write-Host "ok     $Que" -ForegroundColor Green } else { $script:fallas++; Write-Host "FALLA  $Que" -ForegroundColor Red } }
 
 function Nuevo-Windows {
-    $script:W = @{ Wsl = $false; Docker = $false; Plex = $false; Motor = $false; PlexWeb = $false; Tareas = @{}; Contenedores = @(); Llamadas = @(); Respuesta = ''; Admin = $true; Winget = $true; WingetFalla = $false; WslFalla = $false; WslTardio = $false
+    $script:W = @{ Wsl = $false; Docker = $false; Plex = $false; Motor = $false; PlexWeb = $false; Tareas = @{}; Contenedores = @(); Llamadas = @(); Respuesta = ''; Admin = $true; Winget = $true; WingetFalla = $false; WslFalla = $false; WslTardio = $false; PanelFalla = $false
         Eq = [pscustomobject]@{ Build = 26200; Edicion = 'Professional'; Arq = 'AMD64'; RamGB = 16; LibreGB = 200; Virtual = $true; Sesion = 'PC\ana'; Usuario = 'PC\ana'; Arranque = 'A' } }
     $script:Simular = $false; $script:Continuar = $false; $Avisos.Clear()
     foreach ($r in $Raiz, $Opciones.Carpeta, (Join-Path $env:USERPROFILE '.wslconfig')) { if (Test-Path $r) { Remove-Item $r -Recurse -Force } }
@@ -42,6 +42,7 @@ function Ejecutar([string]$Programa, [string[]]$Argumentos) {
     $l = "$(Split-Path $Programa -Leaf) $($Argumentos -join ' ')"; $W.Llamadas += $l
     if ($l -match '^wsl') { if ($W.WslFalla) { return 5 }; if ($W.WslTardio -and $W.Eq.Arranque -eq 'B') { $W.Wsl = $true }; return 0 }
     if ($l -match '^winget') { if ($W.WingetFalla) { return -1 }; if ($l -match 'Docker') { $W.Docker = $true } else { $W.Plex = $true }; return 0 }
+    if ($W.PanelFalla -and $l -match 'Instalar-Panel') { return 1 }
     if ($l -match 'Install-(\w+)\.ps1') { $W.Tareas[$Matches[1]] = 1 }
     return 0
 }
@@ -78,6 +79,8 @@ try {
 
     Comprobar 'Deja las instrucciones en el Escritorio' (Test-Path (Join-Path $tmp 'Mi servidor en casa.txt'))
 
+    Comprobar 'Instala y abre el panel' ((Llamo 'Instalar-Panel.ps1') -and (Llamo 'abrir http://localhost:8790') -and (Leer-Estado).Panel)
+
     # 2. Repetir no duplica ni cambia
     $W.Llamadas = @(); $script:Continuar = $false; $r = Correr
     Comprobar 'Repetir: termina sin reinstalar' ($r -eq 'listo' -and -not (Llamo '^winget') -and -not (Llamo '^reiniciar$'))
@@ -107,6 +110,9 @@ try {
     Comprobar 'Responder N no cambia nada' ($r -eq 'cancelado' -and -not (Test-Path $Raiz) -and $W.Llamadas.Count -eq 1)
     Nuevo-Windows; $W.Wsl = $true; $W.Eq.Edicion = 'Core'; $r = Correr
     Comprobar 'Windows Home: avisa y sigue' ($r -eq 'listo' -and ($Avisos -match 'Home'))
+
+    Nuevo-Windows; $W.Wsl = $true; $W.PanelFalla = $true; $r = Correr
+    Comprobar 'Si falla el panel, avisa y sigue' ($r -eq 'listo' -and ($Avisos -match 'panel') -and -not (Llamo 'localhost:8790'))
 
     # 5. Simulación
     Nuevo-Windows; $W.Admin = $false; $script:Simular = $true; $r = Correr

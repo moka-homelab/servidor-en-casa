@@ -5,7 +5,7 @@ $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'Instalar.ps1') -SoloCargar
 $estado = Leer-Estado
 
-Write-Host "`n  Esto quita los vigilantes, Portainer y Watchtower que puso el instalador,"
+Write-Host "`n  Esto quita los vigilantes, el panel, Portainer y Watchtower que puso el instalador,"
 Write-Host '  y devuelve la suspensión de la PC a como estaba.'
 Write-Host "  NO borra sus videos ni desinstala Docker o Plex.`n"
 if ((Read-Host '  Escriba SI para continuar') -ne 'SI') { Write-Host '  No se cambió nada.'; exit 0 }
@@ -16,6 +16,7 @@ $quitar = @{ PlexWatchdog = 'plex-watchdog\Install-PlexWatchdog.ps1'; DockerWatc
 foreach ($v in @($estado.Vigilantes)) {
     if ($quitar.ContainsKey($v)) { $null = Ejecutar $ps @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $Copia "herramientas\$($quitar[$v])"), '-Uninstall') }
 }
+if ($estado.Panel) { $null = Ejecutar $ps @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $Copia 'herramientas\panel\Instalar-Panel.ps1'), '-Desinstalar') }
 $pendiente = $false
 $exe = Ruta-Docker
 if ($exe -and @($estado.Contenedores).Count) {
