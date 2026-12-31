@@ -12,6 +12,15 @@ Está hecha para aprender. Explica qué se hace, por qué y cómo comprobar que 
 - **Vigilantes** que recuperan Plex y Docker si se cuelgan.
 - **Respaldos** probados.
 
+## Elija cómo empezar
+
+| | |
+| --- | --- |
+| **Solo quiero que funcione** | [Instalación con un clic](guia/instalador.md): descargue, extraiga y abra **INSTALAR.bat** |
+| **Quiero aprender** | Siga la ruta de abajo, paso a paso |
+
+Las dos llegan casi a lo mismo. Con el instalador le quedan pendientes el acceso desde afuera, los respaldos y la revisión de seguridad.
+
 ## Ruta
 
 Siga el orden. Cada paso termina con una comprobación; no avance si falla.
@@ -35,7 +44,9 @@ Siga el orden. Cada paso termina con una comprobación; no avance si falla.
 ## Qué incluye el repositorio
 
 - `docker/`: archivos listos para usar, uno por servicio.
-- `herramientas/`: [vigilante de Plex](herramientas/plex-watchdog/README.md) y [revisión de discos](herramientas/revisar-discos/README.md).
+- `herramientas/`: vigilantes de [Plex](herramientas/plex-watchdog/README.md) y [Docker](herramientas/docker-watchdog/README.md), y [revisión de discos](herramientas/revisar-discos/README.md).
+- `instalador/`: lo que usa **INSTALAR.bat**.
+- `pruebas/`: revisan el instalador sin instalar nada.
 
 Para descargarlo todo: **Code** → **Download ZIP**, y descomprímalo en `C:\Servidor`.
 

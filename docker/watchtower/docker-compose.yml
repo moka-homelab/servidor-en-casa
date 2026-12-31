@@ -7,7 +7,7 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
-      TZ: "America/Costa_Rica"          # cambie por su zona horaria
+      TZ: "${ZONA:-America/Costa_Rica}"   # cambie por su zona horaria
       WATCHTOWER_CLEANUP: "true"        # borra las imágenes viejas
       WATCHTOWER_TIMEOUT: "60s"         # tiempo para que cada contenedor cierre bien
       WATCHTOWER_SCHEDULE: "0 0 4 * * *"
