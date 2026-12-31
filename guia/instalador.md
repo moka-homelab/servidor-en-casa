@@ -4,7 +4,7 @@ Para probarlo o tenerlo funcionando sin seguir la guía. Si después quiere ente
 
 ## Instalar
 
-1. Descargue la **[última versión](https://github.com/moka-homelab/servidor-en-casa/releases/latest/download/servidor-en-casa.zip)**.
+1. Descargue la **[última versión](https://github.com/moka-homelab/servidor-en-casa/archive/refs/heads/main.zip)**.
 2. Clic derecho en el archivo → **Extraer todo**. No lo abra desde dentro del ZIP.
 3. Guarde su trabajo y cierre los programas.
 4. Doble clic en **INSTALAR.bat** y responda **Sí** al permiso de administrador.

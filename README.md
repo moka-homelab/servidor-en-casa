@@ -68,7 +68,7 @@ Siga el orden. Cada paso termina con una comprobación; no avance si falla.
 - `instalador/`: lo que usa **INSTALAR.bat**.
 - `pruebas/`: revisan el instalador sin instalar nada.
 
-Para descargarlo todo: baje la [última versión](https://github.com/moka-homelab/servidor-en-casa/releases/latest/download/servidor-en-casa.zip), y descomprímalo en `C:\Servidor`.
+Para descargarlo todo: baje la [última versión](https://github.com/moka-homelab/servidor-en-casa/archive/refs/heads/main.zip), y descomprímalo en `C:\Servidor`.
 
 ## Sobre el contenido
 
