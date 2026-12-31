@@ -8,6 +8,8 @@ Una página que muestra en vivo cómo está su equipo: procesador, memoria, grá
 
 **Solo lee.** No reinicia ni cambia nada, y solo se abre en el propio equipo.
 
+> **En prueba:** esta versión para compartir se probó con datos imitados, todavía no en una PC real.
+
 ## Instalar
 
 1. Descargue el repositorio y extráigalo.
