@@ -32,6 +32,12 @@ Docker y Plex se descargan con winget, el instalador de programas de Windows. **
 
 Para quitar alguna parte, cambie `$true` por `$false` en `instalador\opciones.psd1` antes de instalar.
 
+## Así se ve
+
+![Animación de la instalación, paso a paso](../imagenes/instalador.gif)
+
+*Salida real del programa con datos inventados, acelerada.*
+
 ## Lo que le toca a usted
 
 - **Iniciar sesión en Plex** y agregar sus carpetas.

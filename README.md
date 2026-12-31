@@ -13,6 +13,25 @@ Está hecha para aprender. Explica qué se hace, por qué y cómo comprobar que 
 - **[Panel](herramientas/panel/README.md)** que muestra en vivo cómo está el equipo y quién está viendo Plex.
 - **Respaldos** probados.
 
+## Así se ve
+
+**El panel**, con el estado del equipo en vivo:
+
+![Panel animado con procesador, memoria, red y discos](imagenes/panel.gif)
+
+**La instalación con un clic:**
+
+![Animación de la instalación, paso a paso](imagenes/instalador.gif)
+
+*Con datos inventados. La instalación es la salida real del programa, acelerada: en su PC tarda de 20 a 60 minutos.*
+
+## Qué gana
+
+- Sus videos, música y fotos en el televisor, el celular o la tableta, desde su propia PC.
+- Sus archivos se quedan en su casa, no en un servicio de otra empresa.
+- Se cuida bastante solo: se actualiza, se recupera de fallas comunes y le muestra cómo está.
+- Aprovecha una PC que ya tiene y aprende cómo funciona un servidor.
+
 ## Elija cómo empezar
 
 | | |

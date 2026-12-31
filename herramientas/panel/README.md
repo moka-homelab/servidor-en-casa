@@ -2,9 +2,13 @@
 
 Una página que muestra en vivo cómo está su equipo: procesador, memoria, gráfica, temperaturas, red, discos, quién está viendo Plex y qué servicios fallan.
 
-![Panel con datos inventados](ejemplo.png)
+![Panel en movimiento](../../imagenes/panel.gif)
 
-*Imagen con datos inventados.*
+| Completo | En una pantalla pequeña |
+| --- | --- |
+| <img src="ejemplo.png" alt="Panel completo" width="480"> | <img src="../../imagenes/panel-celular.png" alt="Panel angosto" width="240"> |
+
+*Con datos inventados.*
 
 **Solo lee.** No reinicia ni cambia nada, y solo se abre en el propio equipo.
 
