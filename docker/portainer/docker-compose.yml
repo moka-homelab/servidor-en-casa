@@ -1,0 +1,15 @@
+# Panel para ver y manejar sus contenedores: https://localhost:9443
+# Ojo: quien entra a Portainer controla Docker por completo. No lo publique en internet.
+services:
+  portainer:
+    image: portainer/portainer-ce:lts
+    container_name: portainer
+    ports:
+      - "127.0.0.1:9443:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer-datos:/data
+    restart: unless-stopped
+
+volumes:
+  portainer-datos:

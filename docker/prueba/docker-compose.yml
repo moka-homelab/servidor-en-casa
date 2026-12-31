@@ -1,0 +1,9 @@
+# Primera prueba: una página web de ejemplo en http://localhost:8080
+services:
+  prueba:
+    image: nginx:alpine
+    container_name: prueba
+    ports:
+      - "127.0.0.1:8080:80"   # 127.0.0.1 = solo se abre desde este equipo
+    mem_limit: 128m
+    restart: unless-stopped
