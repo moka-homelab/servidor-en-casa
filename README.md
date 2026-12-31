@@ -68,7 +68,7 @@ Siga el orden. Cada paso termina con una comprobación; no avance si falla.
 - `instalador/`: lo que usa **INSTALAR.bat**.
 - `pruebas/`: revisan el instalador sin instalar nada.
 
-Para descargarlo todo: **Code** → **Download ZIP**, y descomprímalo en `C:\Servidor`.
+Para descargarlo todo: baje la [última versión](https://github.com/moka-homelab/servidor-en-casa/releases/latest/download/servidor-en-casa.zip), y descomprímalo en `C:\Servidor`.
 
 ## Sobre el contenido
 
@@ -78,4 +78,6 @@ Esta guía es para contenido **propio o que usted tenga derecho a usar**: videos
 
 Versión inicial, basada en un servidor doméstico real. Las plantillas se simplificaron para esta guía. Pruébelas primero en un equipo sin datos importantes.
 
-¿Algo no funcionó o no se entendió? Abra un [issue](../../issues). Hecho con ayuda de Claude (Anthropic). Licencia [MIT](LICENSE).
+¿Algo no funcionó o no se entendió? Abra un [issue](../../issues). Vea qué cambió en cada versión en [CHANGELOG.md](CHANGELOG.md).
+
+Hecho con ayuda de Claude (Anthropic). Licencia [MIT](LICENSE).
